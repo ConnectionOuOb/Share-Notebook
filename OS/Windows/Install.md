@@ -1,83 +1,70 @@
-Windows USB 安裝流程
-===
+# Windows 11 USB 安裝流程
 
-事前準備
----
+內容依 2026-12 公開資訊更新。畫面截圖來自先前安裝紀錄，選單文字可能因版本略有差異。
+
+## 事前準備
 
 1. 材料
-    1. 下載 Windows 安裝 ISO 檔
-    2. 一個 USB，至少 16 GB 
-    3. 一台要安裝的電腦 or 伺服器
-    4. Rufus 應用程式
-        - 用途為把 ISO 檔燒錄成開機 USB
-        - [Rufus 官網](https://rufus.ie/)
+   1. 從 [Microsoft 官方頁](https://www.microsoft.com/zh-tw/software-download/windows11) 下載 Windows 11 ISO
+      - 目前一般 x64 裝置的正式通道是 Windows 11 26H2
+      - 26H1 主要給特定 Qualcomm 裝置，一般 x64 電腦不要優先選它
+   2. 至少 16 GB 的 USB
+   3. 要安裝的電腦或伺服器
+      - Windows 11 需要 TPM 2.0、UEFI、Secure Boot
+   4. [Rufus](https://rufus.ie/)：把 ISO 寫成開機 USB
 
+下載後核對 Microsoft 公布的雜湊值。
 
-開機 USB 建立
----
+## 開機 USB 建立
 
 1. 開啟 Rufus
-2. 設定
-    - 裝置 : 選擇要安裝的 USB
-    - 開機模式 : 選擇要安裝的 ISO 檔案
-3. 點選 **執行**
-4. 開機 USB 建立完成
+2. 選擇 USB 與 ISO
+3. 分割配置選 GPT，目標系統選 UEFI
+4. 點選 **執行**
 
+## BIOS / UEFI 設定
 
-Bios 設定
----
+1. 關機後插入 USB
+2. 開機進入韌體設定（常見按鍵：Del、F2、F10、F12）
+3. 建議調整
+   1. 開機順序：USB 第一
+   2. 開啟 TPM / PTT / fTPM
+   3. 開啟 Secure Boot
+   4. 關閉 CSM，使用 UEFI
+4. 儲存後重新啟動
 
-1. 確保電腦是關機的，然後插上開機的 USB
-2. 開機並進入主機板 Bios
-    - 每張主機板開啟 Bios 方式都不同，查詢方法 :
-        1. 開機過程中會出現按某些按鍵(如 Del, F10, F12)可以進入 Bios setting
-        2. 上網查詢主機板說明書
-3. Bios 需要調整的設定
-    1. (重要) 開機順序
-        - 把 USB 安裝碟拉到第一順位
-    2. (可選) 效能設定
-        - 關閉自動效能調節，強制鎖在最高效能
-        - 關閉風扇調節，強制使用最高散熱
-4. 儲存 Bios 設定
-5. 重新啟動
+## Windows 11 安裝
 
+1. 選擇語言後按 **立即安裝**
 
-Windows 11 安裝設定
----
+![立即安裝](images/win-install-now.png)
 
-1. 開機
-    1. **機器**
-    2. **主控台**
-    3. **啟動**
-2. 立即安裝
-    ![image](https://github.com/Connection2Peter/ConnectionNotebook/assets/69660530/36b0729f-1b9b-4a84-9017-ae3812b40c25)
-3. 選 Windows 11 的版本
-    - 如果要開啟遠端桌面，必須至少要為專業版以上
-    ![image](https://github.com/Connection2Peter/ConnectionNotebook/assets/69660530/40ef8c16-a7fb-4083-9793-15b1f8b98174)
-4. 接受
-    ![image](https://github.com/Connection2Peter/ConnectionNotebook/assets/69660530/d1270b18-c777-4543-88e5-ed1f8c1b16a0)
-5. 選自訂
-    ![image](https://github.com/Connection2Peter/ConnectionNotebook/assets/69660530/e82672b5-61ff-4016-bc95-6d0c96192c9c)
-6. 選系統碟，選自動分割確認後繼續
-7. 下一步
-8. 電腦重啟   
+2. 選擇版本。遠端桌面主機需要專業版以上
 
+![版本](images/win-edition.png)
 
-系統內設定
----
+3. 接受授權
 
-1. 設定地區
-2. 設定輸入法
-3. 沒有網際網路
-4. 進行有限的設定
-5. 設定 **名稱**
-6. 設定 **密碼**
-7. 填寫安全性問題
-8. 關閉所有隱私設定
-9. **設定** -> **系統** -> **關於** -> **進階系統設定** -> **效能設定** -> **調整為最佳效能** -> **確定**
-10. **設定** -> **系統** -> **重新命名** -> **立即重新啟動**
-11. **設定** -> **系統** -> **遠端桌面** -> 開啟
-12. **設定** -> **系統** -> **開啟/關閉** -> **螢幕與睡眠** -> **永不**
-13. 系統更新所有補釘以確保資安
-14. 完成，重新啟動
+![授權](images/win-license.png)
 
+4. 選 **自訂：只安裝 Windows**
+
+![自訂](images/win-custom.png)
+
+5. 選擇系統碟並繼續
+6. 等待安裝並重新啟動
+
+## 系統內設定
+
+1. 設定地區與輸入法
+2. 若要本機帳戶：選沒有網際網路，再選有限設定
+3. 設定名稱與密碼
+4. 依需求調整隱私選項
+5. **設定** → **系統** → **關於** → **進階系統設定** → **效能**，可改為最佳效能
+6. 重新命名電腦
+7. 若需要遠端桌面：專業版以上開啟 **遠端桌面**，並限制來源 IP
+8. 伺服器或長時間運算主機可把睡眠設為永不
+9. 安裝所有系統更新
+10. 重新啟動
+
+[回 OS](../README.md)
