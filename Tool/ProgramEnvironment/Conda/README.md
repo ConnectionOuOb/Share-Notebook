@@ -1,46 +1,33 @@
-Conda
-===
+# Conda
 
-安裝
----
-- 官方教學 : [傳送門](https://docs.anaconda.com/free/anaconda/install/)
+## 安裝
 
-常用指令
----
+- [Anaconda / Miniconda 安裝說明](https://www.anaconda.com/docs/getting-started/installation)
+- [conda 官方安裝文件](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html)
+- 社群發行版：[Miniforge](https://github.com/conda-forge/miniforge)
 
-1. updte
-    1. 更新全部套件
-        - ```conda update --all```
-    2. 更新 conda
-        - 建議下載完就跑這指令
-        - ```conda update conda```
-    3. 更新套件
-        - ```conda update {套件名稱}```
-2. install
-    1. 下載單一套件
-        - ```conda install {套件名稱}```
-    2. 下載多個套件
-        - ```conda install {套件名稱1} {套件名稱2} {套件名稱3}```
-    3. 下載特定套件版本
-        - ```conda install {套件名稱}={套件版本}```
-        - 如 Tensorflow 2.5.0 版，就是 ```conda install Tensorflow=2.5.0```
-3. uninstall
-    1. 刪除套件
-        - ```conda uninstall {套件名稱}```
-4. env
-    1. 列出所有已經建立的環境
-        - ```conda env list```
-    2. 建立空的虛擬環境
-        - ```conda create -n {新虛擬環境名稱}```
-    3. 建立有特定版本Python的虛擬環境
-        - ```conda create -n {新虛擬環境名稱} python={python版本}```
-    4. 進入虛擬環境
-        - ```conda activate {虛擬環境名稱}```
-    5. 離開虛擬環境
-        - ```conda deactivate```
-    6. 輸出虛擬環境設定到 yml
-        - ```conda env export > {yml檔案位置}```
-    7. 用 yml 建立虛擬環境
-        - ```conda env create -f {yml檔案位置}```
-    8. 重新命名虛擬環境
-        - ```conda rename -n {舊名稱} {新名稱}```
+Anaconda 預設頻道受其服務條款約束。個人、學校與小型團隊通常可用，商業環境請先核對條款。
+
+## 常用指令
+
+1. 更新
+   - 更新 conda：`conda update conda`
+   - 更新全部套件：`conda update --all`
+   - 更新單一套件：`conda update {套件名稱}`
+2. 安裝
+   - `conda install {套件名稱}`
+   - `conda install {套件名稱1} {套件名稱2}`
+   - `conda install {套件名稱}={套件版本}`
+3. 移除
+   - `conda uninstall {套件名稱}`
+4. 環境
+   - 列出環境：`conda env list`
+   - 建立空環境：`conda create -n {名稱}`
+   - 指定 Python：`conda create -n {名稱} python={版本}`
+   - 進入：`conda activate {名稱}`
+   - 離開：`conda deactivate`
+   - 匯出：`conda env export > {yml}`
+   - 用 yml 建立：`conda env create -f {yml}`
+   - 重新命名：先 `conda deactivate`，再 `conda rename -n {舊名稱} {新名稱}`
+
+本儲存庫內的 `conda_env.yml` 是 2023 年左右的 Windows 快照，含過期套件。新環境請依各工具目前官方文件安裝。

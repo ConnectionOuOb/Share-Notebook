@@ -1,44 +1,58 @@
 # Web 基礎
 
-## HTTP與HTTPS有甚麼差異
-- HTTP是WEB傳輸訊息的協定，內容為明文
-- HTTPS則為HTTP的明文內容利用SSL/TLS加密過後的協定
+## HTTP 與 HTTPS
 
-## HTTP是Stateless還是Stateful
-stateless無狀態的。每個請求之間為相互獨立。
+- HTTP 以明文傳輸
+- HTTPS 是 HTTP 加上 TLS。現在應稱 TLS，SSL 是舊名稱
 
-## HTML/CSS/JavaScript差別
-- HTML描述了這個網站的節點元素架構
-- CSS則可以調整元素的顯示外觀
-- JavaScript則是可以動態執行操作的腳本語言
+## HTTP 是 Stateless 還是 Stateful
 
-## 前端跟後端有甚麼區別
-- 前端是直接面對客戶端的，會傳送到瀏覽器顯示，使用者可以從瀏覽器看到的內容，通常前端使用HTML/CSS/JavaScript
-- 後端則是於伺服器處理，例如一些功能與資料儲存等等，這些後端語言與處理的流程，是無法從客戶端所看到或是顯示的。
+HTTP 本身是無狀態。每個請求彼此獨立。登入狀態通常靠 Cookie 或 Token 維持。
 
-## cookie當中的httponly與secure屬性有甚麼用途？
-- httponly若設定，則JavaScript無法針對這個Cookie進行操作，用來防禦XSS的
-- Secure屬性若設定，則此cookie無法在HTTP當中傳輸，只能在HTTPS當中傳輸，是為了避免HTTP明文傳輸的過程當中，造成cookie的資訊洩漏
+## HTML / CSS / JavaScript
 
-## 同源政策(SOP)
-- 網域之間資源存取的限制規則
-- 協定、Domain、Port，三者要相同
+- HTML：文件結構
+- CSS：外觀
+- JavaScript：瀏覽器端行為
+
+## 前端與後端
+
+- 前端在使用者端呈現與互動
+- 後端在伺服器處理邏輯與資料
+
+## Cookie 的 HttpOnly 與 Secure
+
+- `HttpOnly`：JavaScript 不能讀取該 Cookie，降低 XSS 竊取 Cookie 的風險
+- `Secure`：只在 HTTPS 傳送
+- 建議同時設定 `SameSite`
+
+## 同源政策（SOP）
+
+- 協定、主機、連接埠三者相同才算同源
 
 ## HTTP 方法
-- GET/POST/HAED/OPTIONS/TRACE/DELETE/PUT/CONNECT
+
+- GET / POST / HEAD / OPTIONS / TRACE / DELETE / PUT / CONNECT / PATCH
 
 ## HTTP 狀態碼
-- 200 OK表示正常回應
-- 301與302為轉址回應
-- 403是表示沒有存取該資源的權限
-- 404表示找不到資源
-- 500表示伺服器錯誤
+
+- 200：成功
+- 301 / 302：轉址
+- 401：未驗證
+- 403：已理解請求但拒絕授權
+- 404：找不到資源
+- 500：伺服器錯誤
 
 ## Security Header
-- 加上之後，可以相對應執行一些防禦機制的Header
+
+常見例子：`Content-Security-Policy`、`Strict-Transport-Security`、`X-Content-Type-Options`、`X-Frame-Options` / `frame-ancestors`
 
 ## CORS
-- 跨源資源共享。可以在 HTTP 標頭中指定允許的來源。發送帶有選項設定的預檢請求，詢問伺服器是否批准，如果伺服器批准，則發送實際請求
 
-## SSL handshake
-- ![alt text](image/SSL.png)
+- 跨來源資源共用
+- 瀏覽器會依回應標頭決定是否把跨來源結果交給前端腳本
+- 非簡單請求會先送 OPTIONS 預檢
+
+## TLS handshake
+
+![TLS handshake](Image/SSL.png)

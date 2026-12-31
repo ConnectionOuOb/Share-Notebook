@@ -1,21 +1,27 @@
-# Linux基礎篇
+# Linux 基礎篇
 
-## 常見的Linux發行版本
-- redhat
-- debian
-- arch
+## 常見發行版家族
 
-## netstat -antup
-- netstat是顯示網路狀態的指令
-- antup
-    - a是列出所有連線以及監聽Port
-    - t是TCP
-    - u是UDP
-    - n是不解析服務名稱
-    - 會以原始數字顯示Port、p是顯示PID。
+- Red Hat 系：RHEL、AlmaLinux、Rocky Linux、CentOS Stream
+- Debian 系：Debian、Ubuntu
+- Arch
+
+CentOS Linux 已停止。新的 RHEL 相容系統請看 [AlmaLinux / Rocky Linux](../../OS/Linux/EnterpriseLinux/README.md)。
+
+## 查看連線
+
+- `ss -antup` 是目前較常見的指令
+- 舊指令 `netstat -antup`
+  - `a`：所有連線與監聽埠
+  - `t`：TCP
+  - `u`：UDP
+  - `n`：以數字顯示
+  - `p`：顯示 PID
 
 ## SELinux
-- Linux當中加強檔案存取安全性的一個機制
 
-## Linux當中哪個檔案關聯了主機與IP對應關係
-- /etc/hosts
+- 強制存取控制機制，用來限制行程可存取的檔案與資源
+
+## 主機與 IP 對應
+
+- `/etc/hosts`
