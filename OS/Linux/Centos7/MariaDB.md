@@ -1,58 +1,50 @@
-MariaDB 設定方式
-===
+# MariaDB 設定方式（CentOS 7）
 
-安裝
----
+> 新系統請改看 [Enterprise Linux MariaDB](../EnterpriseLinux/MariaDB.md)。CentOS 7 套件庫已停止更新。
 
-1. 開啟要設定的電腦的 Terminal
-2. 用有管理權限的帳號執行 ```sudo yum install mariadb-server```
-3. 安裝完成
+## 安裝
 
-服務控制
----
+CentOS 7 結束支援後，預設鏡像可能失效，需改指向 vault。
 
-1. 開啟 MariaDB 服務
-    - 時機 : FTP 是關閉的時候
-    - ```sudo systemctl start mariadb```
-2. 重啟 MariaDB 服務
-    - 時機 : 剛設定完 MariaDB，要載入設定
-    -  ```sudo systemctl restart mariadb```
-3. 關閉 MariaDB 服務
-    - 時機 : FTP 出事情，要緊急關閉的時候
-    -  ```sudo systemctl stop mariadb```
-4. 查看 MariaDB 狀態
-    -  ```sudo systemctl status mariadb```
-5. 開機自行啟動 MariaDB
-    - ```sudo systemctl enable mariadb```
+```bash
+sudo yum install mariadb-server
+sudo systemctl enable --now mariadb
+```
 
-安全性設定
----
+## 服務控制
 
-- 執行 ```sudo mysql_secure_installation```，按照他的提示設定
+```bash
+sudo systemctl start mariadb
+sudo systemctl restart mariadb
+sudo systemctl stop mariadb
+sudo systemctl status mariadb
+sudo systemctl enable mariadb
+```
 
-修改資料庫儲存位置
----
-1. ```sudo systemctl stop mariadb.service``` 停止服務
-2. 目標儲存位置目錄設定
-    1. ```mkdir {要存的目錄}```
-    2. ```chmod 700 {要存的目錄}```
-    3. ```sudo chown mysql.mysql {要存的目錄}```
-3. ```sudo cp -rp /var/lib/mysql/* {要存的目錄}``` 複製舊的位置到新資料夾
-4. 修改設定 ```sudo vim /etc/my.cnf``` ，在 ```[mysqld]``` 段落
-    - ```datadir={要存的目錄}```
-    - ```socket={要存的目錄}/mysql.sock```
-5. ```sudo systemctl start mariadb``` 啟動 MariaDB 伺服器
-6. 修改完成
+## 安全性設定
 
-常用指令
----
+```bash
+sudo mysql_secure_installation
+```
 
-- 登入資料庫的 CLI 介面
-    - ```mysql -u {使用者} -p```
-    - 例如用 root 登入 ```mysql -u root -p```
-- 登出
-    - ```exit```
+## 修改資料庫儲存位置
 
-參考來源
----
+1. `sudo systemctl stop mariadb.service`
+2. 準備新目錄並設權限
+3. `sudo cp -rp /var/lib/mysql/* {要存的目錄}`
+4. 在 `/etc/my.cnf` 的 `[mysqld]` 設定 `datadir` 與 `socket`
+5. 若啟用 SELinux，需同步調整檔案標籤
+6. `sudo systemctl start mariadb`
+
+## 常用指令
+
+```bash
+mysql -u root -p
+exit
+```
+
+不要把 3306 開到公網。
+
+## 參考來源
+
 1. https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/

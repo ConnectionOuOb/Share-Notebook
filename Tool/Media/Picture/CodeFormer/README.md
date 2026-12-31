@@ -1,57 +1,65 @@
-CodeFormer
-===
+# CodeFormer
 
-簡介
----
+## 簡介
 
-- 圖片影片超分辨率、修復軟體
-- 官方網站 : [傳送門](https://github.com/sczhou/CodeFormer)
+- 圖片／影片修復與超解析
+- 官方網站：[sczhou/CodeFormer](https://github.com/sczhou/CodeFormer)
 
-安裝方法
----
+官方 README 仍以 Python 3.8、PyTorch >= 1.7.1 為準。專案依賴偏舊，新環境可能遇到套件衝突。
 
-1. [安裝 Git](https://github.com/Connection2Peter/ConnectionNotebook/blob/main/Tool/ProgramEnvironment/Git/README.md)
-2. [安裝 Conda](https://github.com/Connection2Peter/ConnectionNotebook/blob/main/Tool/ProgramEnvironment/Conda/README.md)
-3. 開一個 Terminal，輸入 ```cd {目標目錄}``` 移動到要下載的目錄
-4. 輸入 ```git clone https://github.com/sczhou/CodeFormer``` CodeFormer 下來
-5. 輸入 ```cd CodeFormer``` 進入 CodeFormer 資料夾
-6. ```conda create -n codeformer python=3.8 -y```
-7. ```conda activate codeformer```
-8. ```pip3 install -r requirements.txt```
-9. ```python basicsr/setup.py develop```
-10. 要用 dlib 跑臉部辨識就下載 ```conda install -c conda-forge dlib```
-11. 要用跑影片增強就下載 ```conda install -c conda-forge ffmpeg```
+## 安裝方法
 
-可運行配置
----
-- [conda yml](https://github.com/Connection2Peter/ConnectionNotebook/blob/main/Tool/Media/Picture/CodeFormer/conda_env.yml)
+1. [安裝 Git](../../../ProgramEnvironment/Git/README.md)
+2. [安裝 Conda](../../../ProgramEnvironment/Conda/README.md)
+3. `git clone https://github.com/sczhou/CodeFormer`
+4. `cd CodeFormer`
+5. `conda create -n codeformer python=3.8 -y`
+6. `conda activate codeformer`
+7. `pip3 install -r requirements.txt`
+8. `python basicsr/setup.py develop`
+9. 若要用 dlib 做人臉偵測：`conda install -c conda-forge dlib`
+10. 若要處理影片：`conda install -c conda-forge ffmpeg`
 
-前置動作
----
+若系統已安裝另一份 `basicsr`，可能與專案內建版本衝突。
 
-1. 下載 facelib 預訓練模型到 **weights/facelib** 資料夾
-    - ```python scripts/download_pretrained_models.py facelib```
-    - ```python scripts/download_pretrained_models.py dlib``` (要用 dlib 跑臉部辨識再下載)
-2. 下載 CodeFormer 預訓練模型到 **weights/CodeFormer** 資料夾
-    - ```python scripts/download_pretrained_models.py CodeFormer```
+## 可運行配置
 
-使用指令
----
+- [conda yml](conda_env.yml)：2023 年 Windows 快照，含過期套件，不要直接當正式環境
 
-- 通用參數
-    - ```-i```、```--input_path```，輸入的影片或圖片路徑
-    - ```-o```、```--output_path```，輸出的影片或圖片路徑
-    - ```-w```， 0 到 1，w調到小的話結果會比較好，調整到大的話會失真，不過沒有絕對關係
+## 前置動作
 
-- 臉部修復
-    - ```python inference_codeformer.py -w 0.5 --has_aligned --input_path {Input資料夾或圖片的位置}```
+1. 下載 facelib 預訓練模型到 `weights/facelib`
+   - `python scripts/download_pretrained_models.py facelib`
+   - `python scripts/download_pretrained_models.py dlib`（使用 dlib 時）
+2. 下載 CodeFormer 預訓練模型到 `weights/CodeFormer`
+   - `python scripts/download_pretrained_models.py CodeFormer`
 
-- 圖像全局加強
-    - ```python inference_codeformer.py -w 0.7 --input_path {Input資料夾或圖片的位置}```
+下載腳本會連到 GitHub Releases 或雲端硬碟。執行前先看腳本內容。
 
-- 影片修復/加強
-    - ```python inference_codeformer.py --bg_upsampler realesrgan --face_upsample -w 1.0 --input_path {Input影片的路徑}```
+## 使用指令
 
-參考來源
----
+- `-i` / `--input_path`：輸入路徑
+- `-o` / `--output_path`：輸出路徑
+- `-w`：0 到 1。較小偏向品質，較大偏向保真
+
+臉部修復：
+
+```bash
+python inference_codeformer.py -w 0.5 --has_aligned --input_path {Input資料夾或圖片的位置}
+```
+
+圖像全局加強：
+
+```bash
+python inference_codeformer.py -w 0.7 --input_path {Input資料夾或圖片的位置}
+```
+
+影片修復：
+
+```bash
+python inference_codeformer.py --bg_upsampler realesrgan --face_upsample -w 1.0 --input_path {Input影片的路徑}
+```
+
+## 參考來源
+
 1. https://github.com/sczhou/CodeFormer

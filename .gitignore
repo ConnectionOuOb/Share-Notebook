@@ -1,0 +1,19 @@
+# Secrets and local signing material
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+**/key.properties
+id_rsa
+id_ed25519
+*.pem
+*.p12
+
+# Python / editor
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+.DS_Store

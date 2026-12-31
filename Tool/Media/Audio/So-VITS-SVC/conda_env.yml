@@ -1,3 +1,6 @@
+# Historical Windows snapshot from the original notebook.
+# Packages are outdated and may contain known CVEs, including old OpenSSL.
+# Do not treat this file as a current production lockfile.
 name: so-vits-svc
 channels:
   - pytorch
