@@ -1,5 +1,7 @@
 # 資訊安全筆記
 
+English index: [README.md](../../README.md) · 繁體中文：[README.zh-TW.md](../../README.zh-TW.md)
+
 面試與基礎觀念整理。滲透測試相關內容只可用於自己擁有或已獲授權的系統。
 
 ## 條目

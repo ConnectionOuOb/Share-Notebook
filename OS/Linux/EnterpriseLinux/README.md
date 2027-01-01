@@ -1,6 +1,8 @@
 # AlmaLinux / Rocky Linux 10
 
-CentOS Linux 7 已在 2024-06-30 結束支援。新機器請改用仍在維護的 RHEL 相容發行版。
+English index: [README.md](../../../README.md) · 繁體中文：[README.zh-TW.md](../../../README.zh-TW.md)
+
+CentOS Linux 7 已在 2024-06-30 結束支援。新機器請改用仍在維護的 RHEL 相容發行版。Rocky Linux 10 需要 x86-64-v3；舊硬體可改用 AlmaLinux 10 的 x86_64_v2 映像，或 9.x。
 
 目前版本（2026-12 查核）：
 

@@ -1,5 +1,7 @@
 # Git / GitHub 筆記
 
+English: Create a repository, commit on a feature branch, and keep private keys off GitHub.
+
 ## 大綱
 
 1. [簡介](#簡介)
@@ -19,6 +21,8 @@
 - Git 的架構
 
 ![Git 架構](images/architecture.png)
+
+圖中的 `$git add` 只是提示字元裝飾。實際流程是工作區 → `git add` → 暫存區 → `git commit` → 本地儲存庫。
 
 ## 建立儲存庫（以 GitHub 為範例）
 
@@ -81,6 +85,8 @@ git clone git@github.com:ConnectionOuOb/Share-Notebook.git
 
 ![Git 工作流程](images/workflow.jpg)
 
+圖中的預覽分支寫成 `develop`。本儲存庫實際使用 `dev`。
+
 ### 命令列
 
 1. 建立分支：`git switch -c {branch 名稱}`
@@ -126,7 +132,7 @@ git clone git@github.com:ConnectionOuOb/Share-Notebook.git
 ### 把 SSH 公鑰加到 GitHub
 
 1. `ssh-keygen -t ed25519 -C "{你的Email}"`
-2. 複製 `~/.ssh/id_ed25519.pub`，格式為 `ssh-ed25519 ... {Email}`
+2. 複製 `~/.ssh/id_ed25519.pub`，格式為 `ssh-ed25519 ... {Email}`。若畫面提示金鑰已存在，不要覆寫，除非確定要換新金鑰
 3. GitHub → 頭像 → **Settings** → **SSH and GPG keys** → **New SSH key**
 4. 貼上公鑰後儲存
 
@@ -152,3 +158,5 @@ git log --oneline
 - [Git 官方文件](https://git-scm.com/doc)
 - [GitHub Docs](https://docs.github.com/)
 - [命名規則](Rule.md)
+
+[回 Tool](../README.md)

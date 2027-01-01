@@ -31,3 +31,5 @@ Anaconda 預設頻道受其服務條款約束。個人、學校與小型團隊�
    - 重新命名：先 `conda deactivate`，再 `conda rename -n {舊名稱} {新名稱}`
 
 本儲存庫內的 `conda_env.yml` 是 2023 年左右的 Windows 快照，含過期套件。新環境請依各工具目前官方文件安裝。
+
+[回 Tool](../../README.md)

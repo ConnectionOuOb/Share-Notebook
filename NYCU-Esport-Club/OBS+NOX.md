@@ -19,3 +19,5 @@
 9. 開始串流
 
 不要把串流金鑰寫進筆記或截圖。
+
+[回 NYCU Esport Club](README.md)

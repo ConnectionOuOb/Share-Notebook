@@ -1,5 +1,7 @@
 # Workflow
 
-- [Google Play 上架流程](GooglePlay.md)
+English index: [README.md](../README.md) · 繁體中文：[README.zh-TW.md](../README.zh-TW.md)
 
-[回首頁](../README.zh-TW.md)
+Publishing workflow notes.
+
+- [Google Play 上架流程](GooglePlay.md)

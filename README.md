@@ -7,7 +7,7 @@ Personal notes for sharing. Content is in Traditional Chinese, with English summ
 Maintainer: [Connection](https://github.com/ConnectionOuOb)  
 Public profile: NYCU DBT → NYCU IBSB · Lionic Corp. · Hsinchu, Taiwan
 
-Last content refresh: 2026-12-31
+Last content refresh: 2027-01-01
 
 ## Contents
 

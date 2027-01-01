@@ -25,3 +25,5 @@ CentOS Linux 已停止。新的 RHEL 相容系統請看 [AlmaLinux / Rocky Linux
 ## 主機與 IP 對應
 
 - `/etc/hosts`
+
+[回筆記目錄](README.md)

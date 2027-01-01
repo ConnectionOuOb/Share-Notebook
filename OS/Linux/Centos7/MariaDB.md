@@ -31,10 +31,17 @@ sudo mysql_secure_installation
 
 1. `sudo systemctl stop mariadb.service`
 2. 準備新目錄並設權限
-3. `sudo cp -rp /var/lib/mysql/* {要存的目錄}`
+   - `sudo mkdir -p "{要存的目錄}"`
+   - `sudo chown mysql:mysql "{要存的目錄}"`
+   - `sudo chmod 750 "{要存的目錄}"`
+3. `sudo cp -rp /var/lib/mysql/. "{要存的目錄}/"`
 4. 在 `/etc/my.cnf` 的 `[mysqld]` 設定 `datadir` 與 `socket`
-5. 若啟用 SELinux，需同步調整檔案標籤
+5. 若啟用 SELinux：
+   - `sudo semanage fcontext -a -t mysqld_db_t "{要存的目錄}(/.*)?"`
+   - `sudo restorecon -Rv "{要存的目錄}"`
 6. `sudo systemctl start mariadb`
+
+`chmod 777` 不可用在資料庫目錄。路徑請加引號，避免空白或萬用字元被 shell 展開。
 
 ## 常用指令
 
@@ -44,6 +51,8 @@ exit
 ```
 
 不要把 3306 開到公網。
+
+[回上一層](README.md)
 
 ## 參考來源
 
