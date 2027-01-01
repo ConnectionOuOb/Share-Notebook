@@ -1,11 +1,14 @@
 # Proxmox VE USB 安裝流程
 
+English: Install Proxmox VE 9.3 from the official ISO and verify the published SHA256.
+
 ## 事前準備
 
 1. 下載 Proxmox VE ISO
    - [產品頁](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)
    - [ISO 下載](https://www.proxmox.com/en/downloads/proxmox-virtual-environment/iso/)
    - 2026-12 查核時最新版為 9.3-1，檔案約 1.80 GB
+   - x86-64 ISO 的 SHA256：`cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36`
    - 下載後核對頁面上的 SHA256，並可用官方 `.asc` 簽章驗證
 2. 至少 8 GB 的 USB。ISO 本身已超過 1 GB，建議 8 GB 以上
 3. 伺服器需求
@@ -48,6 +51,8 @@
 9. 以 `https://{主機IP}:8006` 開啟管理介面
 
 管理介面不要直接暴露到公網。
+
+[回上一層](README.md)
 
 ## 參考來源
 

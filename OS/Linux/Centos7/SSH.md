@@ -16,7 +16,8 @@ sudo yum -y install openssh openssh-server
    - 範例：`Port 2222`
    - 舊筆記中的 `66666` 無效
 3. 建議 `PermitRootLogin no`
-4. 儲存後離開
+4. 若改了連接埠，SELinux 需同步：`sudo semanage port -a -t ssh_port_t -p tcp 2222`
+5. 儲存後先 `sudo sshd -t`，再重啟 `sshd`
 
 ## 服務控制
 
@@ -36,3 +37,5 @@ sudo firewall-cmd --permanent --zone=public --add-service=ssh
 # sudo firewall-cmd --permanent --zone=public --add-port=2222/tcp
 sudo firewall-cmd --reload
 ```
+
+[回上一層](README.md)

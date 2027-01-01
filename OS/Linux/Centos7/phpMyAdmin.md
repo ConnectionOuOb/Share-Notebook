@@ -28,4 +28,6 @@ CentOS 7 結束支援後，EPEL 與 base 套件庫可能需改指向封存來源
 sudo systemctl restart httpd
 ```
 
-優先使用 HTTPS 與 VPN。
+優先使用 HTTPS 與 VPN。`Require ip 192.168` 不是合法 Apache 網段寫法，請用 `192.168.0.0/16` 這類 CIDR。
+
+[回上一層](README.md)

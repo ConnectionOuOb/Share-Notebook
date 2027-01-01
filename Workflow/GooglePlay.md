@@ -1,11 +1,13 @@
 # Google Play 上架流程
 
-內容依 2026-12 的 Play Console 說明更新。
+English: Publish with an Android App Bundle, keep signing files out of Git, and meet the closed-testing rule for new personal accounts.
+
+內容依 2027-01 的 Play Console 說明更新。
 
 ## 規範
 
 1. 新應用程式必須以 Android App Bundle（`.aab`）發布
-2. 大小限制以 [Play Console 說明](https://support.google.com/googleplay/android-developer/answer/9859372?hl=zh-Hant) 為準
+2. 大小限制以 [Play Console 說明](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en) 為準
    - 基本模組下載大小上限目前是 500 MB
    - 超過 200 MB 時，行動網路使用者會看到非封鎖性提示
    - 更大內容可用 Play Asset Delivery 或 Play Feature Delivery
@@ -26,8 +28,10 @@
    - 產生金鑰範例：
 
 ```bash
-keytool -genkey -v -keystore upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -v -keystore upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
+
+`-genkey` 是舊別名，現在請用 `-genkeypair`。
 
    - Flutter 專案常把路徑與密碼放在 `android/key.properties`
    - `key.properties` 內是明文密碼，必須加入 `.gitignore`
@@ -48,6 +52,8 @@ Gradle Kotlin DSL（`build.gradle.kts`）寫法不同，請依專案實際檔案
 
 ## 參考
 
-1. [應用程式大小限制](https://support.google.com/googleplay/android-developer/answer/9859372?hl=zh-Hant)
-2. [新個人帳戶測試規定](https://support.google.com/googleplay/android-developer/answer/14151465?hl=zh-Hant)
-3. [檢查應用程式版本](https://support.google.com/googleplay/android-developer/answer/9844279?hl=zh-Hant)
+1. [應用程式大小限制](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en)
+2. [新個人帳戶測試規定](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
+3. [檢查應用程式版本](https://support.google.com/googleplay/android-developer/answer/9844279?hl=en)
+
+[回 Workflow](README.md)

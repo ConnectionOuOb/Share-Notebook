@@ -1,5 +1,7 @@
 # CentOS 7（已停止支援）
 
+English index: [README.md](../../../README.md) · 繁體中文：[README.zh-TW.md](../../../README.zh-TW.md)
+
 CentOS Linux 7 已在 **2024-06-30** 結束支援，不再提供安全更新。新系統請改用 [AlmaLinux / Rocky Linux 10](../EnterpriseLinux/README.md)。
 
 以下筆記保留舊環境操作方式。`yum`、vault 套件庫與舊映像只適合還原既有機器，不適合新部署。

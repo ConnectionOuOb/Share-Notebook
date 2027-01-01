@@ -12,7 +12,7 @@
 
 1. 到 [Releases](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest) 下載對應系統與顯示卡的安裝檔
 2. Windows 請依 NVIDIA / RTX 50 / AMD / DirectML 選擇正確安裝包
-3. Linux 可參考官方說明，或使用發行頁提供的安裝方式
+3. Linux 請從 [Releases](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest) 下載對應壓縮檔，核對發行頁的檔案後再解壓。不要把遠端腳本直接 pipe 到 shell
 
 只從官方 GitHub 或 ultimatevocalremover.com 下載。
 
@@ -32,3 +32,5 @@ Get-ChildItem *.mp3 | ForEach-Object {
 
 1. https://github.com/Anjok07/ultimatevocalremovergui
 2. https://ultimatevocalremover.com/
+
+[回 Tool](../../../README.md)

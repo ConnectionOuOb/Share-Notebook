@@ -41,3 +41,5 @@
 
 - 筆電需要對應變壓器
 - 確認現場電壓，必要時準備轉接頭
+
+[回 NYCU Esport Club](README.md)
