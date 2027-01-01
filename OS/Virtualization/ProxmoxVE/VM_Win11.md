@@ -23,6 +23,8 @@
 
 ![系統設定](images/win11-system.png)
 
+截圖來自較早介面，圖中的 QEMU Agent 可能尚未勾選；實際建立時請勾選。
+
 5. 磁碟：SCSI，控制器選 VirtIO SCSI single
 
 ![磁碟](images/win11-disk.png)
@@ -30,6 +32,8 @@
 6. CPU：需要巢狀虛擬化時選 `host`
 
 ![CPU](images/win11-cpu.png)
+
+截圖中的類別是預設 `kvm64`。一般 Windows 11 客體可維持預設；只有需要巢狀虛擬化或完整 CPU 旗標時才改 `host`。
 
 7. 記憶體
 

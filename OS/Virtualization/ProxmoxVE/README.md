@@ -1,5 +1,7 @@
 # Proxmox VE
 
+English index: [README.md](../../../README.md) · 繁體中文：[README.zh-TW.md](../../../README.zh-TW.md)
+
 ## 簡介
 
 1. 以 Debian 為基礎的開源伺服器虛擬化平台

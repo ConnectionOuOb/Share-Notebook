@@ -30,3 +30,5 @@
 7. 確認畫面後再開始直播
 
 LAN URL 可能每次重開都改變。畫面空白時重新向手機取得網址。
+
+[回 NYCU Esport Club](README.md)

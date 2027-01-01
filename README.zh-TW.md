@@ -7,7 +7,7 @@ English index: [README.md](README.md)。
 維護者：[Connection](https://github.com/ConnectionOuOb)  
 公開資料：NYCU DBT → NYCU IBSB · Lionic Corp. · 台灣新竹
 
-內容更新日期：2026-12-31
+內容更新日期：2027-01-01
 
 ## 目錄
 

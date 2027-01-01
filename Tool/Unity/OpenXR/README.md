@@ -26,4 +26,6 @@ Unity 內建 OpenXR 路徑通常是：
 ## 參考來源
 
 1. https://registry.khronos.org/OpenXR/
-2. https://developer.vive.com/resources/openxr/openxr-mobile/tutorials/unity/how-install-vive-wave-openxr-plugin/
+2. https://developer.vive.com/resources/openxr/
+
+[回 Tool](../../README.md)

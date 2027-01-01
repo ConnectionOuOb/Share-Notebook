@@ -1,5 +1,7 @@
 # Hugging Face Transformers
 
+English: Transformers v5 needs Python 3.11+ and PyTorch 2.6+. TensorFlow installs are obsolete.
+
 ## 簡介
 
 - Transformer 模型框架，目前以 PyTorch 為後端
@@ -37,7 +39,7 @@ pip install datasets
 ## 使用方法
 
 1. Transformers
-   - 文本分類
+   - 文字分類
      1. `transformers.AutoModelForSequenceClassification.from_pretrained`
      2. `transformers.TrainingArguments`
      3. `transformers.Trainer`
@@ -45,9 +47,9 @@ pip install datasets
    - [GitHub](https://github.com/huggingface/tokenizers)
    - `Tkz = transformers.AutoTokenizer.from_pretrained(預訓練模型名稱)`
    - `Tkz = transformers.DistilBertTokenizer.from_pretrained(預訓練模型名稱)`
-   - `output_str = Tkz(input_str, padding=True, truncation=True)`
-   - `Revert_words = Tkz.convert_ids_to_tokens(output_str.input_ids)`
-   - `revert_str = Tkz.convert_tokens_to_string(Revert_words)`
+   - `encoded = Tkz(input_str, padding=True, truncation=True)`
+   - `Revert_words = Tkz.convert_ids_to_tokens(encoded["input_ids"])`
+   - `revert_str = Tkz.decode(encoded["input_ids"], skip_special_tokens=True)`
 3. Datasets
    - [GitHub](https://github.com/huggingface/datasets)
    - [Hub](https://huggingface.co/datasets)
@@ -65,3 +67,5 @@ pip install datasets
 
 1. https://github.com/huggingface/transformers
 2. https://huggingface.co/docs/transformers/installation
+
+[回 Tool](../../README.md)
